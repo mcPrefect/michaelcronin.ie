@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import PhotoWall from "./PhotoWall";
 
 // Edit these to change the page content.
 const EVENT = {
@@ -212,6 +213,7 @@ export default function ChristmasPage() {
           </a>
           <div style={{ padding: "12px 16px", fontSize: 14, borderTop: `3px solid ${INK}` }}>
             <b>Eircode: {EVENT.eircode}</b>
+            <div style={{ marginTop: 6 }}><b>Parking:</b> relaxed. Park in any free space in the housing estate.</div>
           </div>
         </section>
 
@@ -257,6 +259,7 @@ export default function ChristmasPage() {
           <div style={{ background: MUSTARD, border: `3px solid ${INK}`, padding: "12px 14px" }}><b style={{ letterSpacing: ".08em" }}>DRESS CODE</b> <span style={{ fontSize: 12 }}>(if you fancy)</span><br />{EVENT.dress}</div>
           <div style={{ background: GREEN, color: PAPER, border: `3px solid ${INK}`, padding: "12px 14px" }}><b style={{ letterSpacing: ".08em" }}>DIETARY</b><br />{EVENT.dietary}</div>
         </section>
+        <PhotoWall />
         <footer style={{ textAlign: "center", padding: "6px 0 32px" }}>
           <svg width="90" height="34" viewBox="0 0 90 34" aria-hidden="true" style={{ display: "block", margin: "0 auto" }}><path d="M45 20 q-18 -16 -34 -2 q16 15 34 2z M45 20 q18 -16 34 -2 q-16 15 -34 2z" fill={GREEN} stroke={INK} strokeWidth="2.5" strokeLinejoin="round" /><circle cx="40" cy="23" r="6" fill={RED} stroke={INK} strokeWidth="2.5" /><circle cx="51" cy="24" r="6" fill={RED} stroke={INK} strokeWidth="2.5" /></svg>
           <div style={{ ...slab, fontSize: 22, color: RED, marginTop: 4 }}>See you on the 12th!</div>
