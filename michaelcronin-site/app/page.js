@@ -13,7 +13,7 @@ import SkillsStrip from "../components/SkillsStrip";
 import BookCarousel from "../components/BookCarousel";
 
 export default function Home() {
-  const underConstruction = true;
+  const underConstruction = false;
   // const [tab, setTab] = useState("about");
   const [open, setOpen] = useState(-1);
 
@@ -293,29 +293,17 @@ export default function Home() {
         />
       
         {/* Glass profile link */}
-        <div className="mt-6 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+        {/* <div className="mt-6 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
           <FaCameraRetro className="text-base" />
           <span>More of my photography on</span>
           <a href="https://glass.photo/michaelcronin" target="_blank" className="underline hover:text-gray-800 dark:hover:text-white transition">glass.photo/michaelcronin</a>
-        </div>
+        </div> */}
       </section>
 
-      {/* Top fade: homepage → shelf */}
-      <div className="dark:hidden" style={{ width: "100vw", marginLeft: "calc(-50vw + 50%)", height: "80px", background: "linear-gradient(to bottom, #f8f1e7, #120b04)" }} />
-      <div className="hidden dark:block" style={{ width: "100vw", marginLeft: "calc(-50vw + 50%)", height: "80px", background: "linear-gradient(to bottom, #18181b, #120b04)" }} />
-
-      {/* Heading — sits on the dark background */}
-      <div id="shelf" style={{ width: "100vw", marginLeft: "calc(-50vw + 50%)", background: "#120b04", padding: "0 clamp(24px, 5vw, 80px) 32px", scrollMarginTop: "56px" }}>
-        <h2 className="font-extrabold tracking-widest" style={{ color: "rgba(245,201,138,0.85)", fontSize: "clamp(1.5rem, 3vw, 2.25rem)" }}>
-          MY BOOKSHELF
-        </h2>
-      </div>
+      {/* <h2 id="shelf" className="text-4xl font-bold mb-8 pt-16" style={{ scrollMarginTop: "56px" }}>My Bookshelf...</h2> */}
 
       <BookCarousel />
 
-      {/* Bottom fade: shelf → homepage */}
-      <div className="dark:hidden" style={{ width: "100vw", marginLeft: "calc(-50vw + 50%)", height: "80px", background: "linear-gradient(to bottom, #120b04, #f8f1e7)" }} />
-      <div className="hidden dark:block" style={{ width: "100vw", marginLeft: "calc(-50vw + 50%)", height: "80px", background: "linear-gradient(to bottom, #120b04, #18181b)" }} />
 
 
 

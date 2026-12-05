@@ -121,20 +121,17 @@ export default function BookCarousel() {
   return (
     // Full-bleed breakout from the homepage's px padding
     <div
-      className="relative"
+      className="relative bg-wesCream dark:bg-zinc-900"
       style={{
         width: "100vw",
         marginLeft: "calc(-50vw + 50%)",
         height: "75vh",
-        background: "radial-gradient(ellipse at 50% 20%, #2e1f10 0%, #120b04 100%)",
       }}
     >
       {/* Left fade */}
-      <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none"
-        style={{ background: "linear-gradient(to right, #120b04, transparent)" }} />
+      <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none bg-gradient-to-r from-wesCream dark:from-zinc-900 to-transparent" />
       {/* Right fade */}
-      <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none"
-        style={{ background: "linear-gradient(to left, #120b04, transparent)" }} />
+      <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none bg-gradient-to-l from-wesCream dark:from-zinc-900 to-transparent" />
 
       {/* Scrollable books */}
       <div
@@ -163,8 +160,7 @@ export default function BookCarousel() {
       />
 
       {/* Scroll hint */}
-      <div className="absolute bottom-[34px] right-8 z-20 pointer-events-none flex items-center gap-2"
-        style={{ color: "rgba(245,201,138,0.3)" }}>
+      <div className="absolute bottom-[34px] right-8 z-20 pointer-events-none flex items-center gap-2 text-wesText/30 dark:text-gray-600">
         <span className="text-[10px] tracking-[0.2em] uppercase">scroll</span>
         <span className="text-sm">→</span>
       </div>
