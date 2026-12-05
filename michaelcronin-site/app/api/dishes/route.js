@@ -1,33 +1,37 @@
 import { NextResponse } from "next/server";
+import { createClient } from "redis";
 
-// Shared sign-up list. Stored in Upstash Redis (Vercel Marketplace) when its env
-// vars exist; otherwise falls back to in-memory storage so local dev still works.
-const URL_ = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
-const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+// Shared sign-up list. Stored in Redis (Upstash via Vercel Marketplace) when REDIS_URL
+// exists; otherwise falls back to in-memory storage so local dev still works.
+const REDIS_URL = process.env.REDIS_URL;
 const KEY = "xmas26:dishes";
 const MAX_ENTRIES = 60;
 const CATEGORIES = ["side", "dessert", "drink", "other"];
 
 const mem = (globalThis.__xmasDishes ??= new Map());
 
-async function redis(...command) {
-  const res = await fetch(URL_, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" },
-    body: JSON.stringify(command),
-    cache: "no-store",
-  });
-  if (!res.ok) throw new Error(`Redis error ${res.status}`);
-  return (await res.json()).result;
+function getClient() {
+  if (!globalThis.__xmasRedis) {
+    const client = createClient({ url: REDIS_URL, socket: { connectTimeout: 5000 } });
+    client.on("error", () => {});
+    globalThis.__xmasRedis = client.connect().then(() => client).catch((e) => {
+      globalThis.__xmasRedis = null;
+      throw e;
+    });
+  }
+  return globalThis.__xmasRedis;
 }
 
 async function listDishes() {
   let items;
-  if (URL_ && TOKEN) {
-    const flat = (await redis("HGETALL", KEY)) || [];
+  if (REDIS_URL) {
+    const all = await (await getClient()).hGetAll(KEY);
     items = [];
-    for (let i = 1; i < flat.length; i += 2) {
-      try { items.push(JSON.parse(flat[i])); } catch {}
+    for (const v of Object.values(all || {})) {
+      try { items.push(JSON.parse(v)); } catch {}
     }
   } else {
     items = [...mem.values()];
@@ -39,7 +43,7 @@ const clean = (v, max) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, m
 
 export async function GET() {
   try {
-    return NextResponse.json({ dishes: await listDishes(), shared: Boolean(URL_ && TOKEN) });
+    return NextResponse.json({ dishes: await listDishes(), shared: Boolean(REDIS_URL) });
   } catch {
     return NextResponse.json({ error: "Could not load the list" }, { status: 500 });
   }
@@ -58,7 +62,7 @@ export async function POST(request) {
       return NextResponse.json({ error: "The list is full" }, { status: 400 });
     }
     const entry = { id: crypto.randomUUID(), name, dish, category, createdAt: Date.now() };
-    if (URL_ && TOKEN) await redis("HSET", KEY, entry.id, JSON.stringify(entry));
+    if (REDIS_URL) await (await getClient()).hSet(KEY, entry.id, JSON.stringify(entry));
     else mem.set(entry.id, entry);
     return NextResponse.json({ dish: entry });
   } catch {
@@ -70,7 +74,7 @@ export async function DELETE(request) {
   try {
     const { id } = await request.json();
     if (!id || typeof id !== "string") return NextResponse.json({ error: "Bad id" }, { status: 400 });
-    if (URL_ && TOKEN) await redis("HDEL", KEY, id);
+    if (REDIS_URL) await (await getClient()).hDel(KEY, id);
     else mem.delete(id);
     return NextResponse.json({ ok: true });
   } catch {
