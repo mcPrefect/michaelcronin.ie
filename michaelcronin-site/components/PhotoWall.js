@@ -81,7 +81,7 @@ export default function PhotoWall() {
     <section style={{ border: `3px solid ${INK}`, background: "#fffaf0", padding: 20 }}>
       <h2 style={{ ...slab, margin: "0 0 6px", fontSize: 26, color: RED, textAlign: "center" }}>The Photo Wall</h2>
       <p style={{ margin: "0 0 14px", fontSize: 14, lineHeight: 1.5, textAlign: "center" }}>
-        Got some good photos from the day? Upload them here and they{"'"}ll show up on this page for everyone to enjoy after the party.
+        Got photos from the day? Add them here and they{"'"}ll show up on this page.
       </p>
 
       {!enabled && <div style={{ textAlign: "center", fontStyle: "italic", fontSize: 14 }}>The photo wall opens soon.</div>}
