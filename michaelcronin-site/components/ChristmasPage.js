@@ -240,7 +240,7 @@ export default function ChristmasPage() {
                 <input style={{ ...input, marginTop: 4 }} value={form.name} maxLength={40} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="given-name" required />
               </label>
               <label style={{ fontSize: 13, fontWeight: 700 }}>Dish
-                <input style={{ ...input, marginTop: 4 }} value={form.dish} maxLength={70} onChange={(e) => setForm({ ...form, dish: e.target.value })} placeholder="e.g. Honey Roasted Brussels Sprouts" required />
+                <input style={{ ...input, marginTop: 4 }} value={form.dish} maxLength={70} onChange={(e) => setForm({ ...form, dish: e.target.value })} placeholder="e.g. Bread stuffing with sausage" required />
               </label>
               <label style={{ fontSize: 13, fontWeight: 700 }}>Type
                 <select style={{ ...input, marginTop: 4 }} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
