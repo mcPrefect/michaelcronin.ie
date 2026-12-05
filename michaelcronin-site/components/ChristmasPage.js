@@ -90,10 +90,10 @@ const CAT_COLOR = { side: GREEN, dessert: RED, drink: MUSTARD, other: INK };
 export default function ChristmasPage() {
   const [dishes, setDishes] = useState(null);
   // Google Maps everywhere, Apple Maps on iPhone/iPad
-  const [mapsUrl, setMapsUrl] = useState(`https://www.google.com/maps/search/?api=1&query=${HOUSE.lat},${HOUSE.lon}`);
+  const [mapsUrl, setMapsUrl] = useState(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(EVENT.eircode + ", Ireland")}`);
   useEffect(() => {
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    if (ios) setMapsUrl(`https://maps.apple.com/?ll=${HOUSE.lat},${HOUSE.lon}&q=Christmas%20Dinner`);
+    if (ios) setMapsUrl(`https://maps.apple.com/?q=${encodeURIComponent(EVENT.eircode + ", Ireland")}`);
   }, []);
   const [shared, setShared] = useState(true);
   const [mine, setMine] = useState([]);
